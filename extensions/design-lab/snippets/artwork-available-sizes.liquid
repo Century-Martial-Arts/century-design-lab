@@ -1,0 +1,28 @@
+{%- comment -%}
+  Emit comma-separated indexes of purchasable sizes. Listing mode only needs to
+  know whether one exists and stops at the first available size.
+{%- endcomment -%}
+{%- assign item_id = variant.itemId | strip -%}
+{%- assign color_code = variant.itemColor | strip -%}
+{%- if color_code == blank -%}
+  {%- assign color_code = variant.itemColorDescription | strip | default: 'Color' -%}
+{%- endif -%}
+{%- assign color_rules = disabled_options | where: 'itemId', item_id | where: 'color', color_code -%}
+{%- assign emitted = false -%}
+{%- for row in variant.itemSizeVariants -%}
+  {%- assign price = row.price | plus: 0 -%}
+  {%- if price <= 0 -%}{%- continue -%}{%- endif -%}
+  {%- assign size_code = row.itemSize | strip -%}
+  {%- if size_code == blank -%}{%- assign size_code = row.itemSizeDescription | strip -%}{%- endif -%}
+  {%- assign disabled = false -%}
+  {%- for rule in color_rules -%}
+    {%- if rule.sizeCode == nil or rule.sizeCode == size_code -%}
+      {%- assign disabled = true -%}{%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if disabled -%}{%- continue -%}{%- endif -%}
+  {%- if listing -%}available{%- break -%}{%- endif -%}
+  {%- if emitted -%},{%- endif -%}
+  {{- forloop.index0 -}}
+  {%- assign emitted = true -%}
+{%- endfor -%}

@@ -1,0 +1,76 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "441ab359df8970756dc6cfde2bba18f6"
+name = "design-lab"
+application_url = "https://app.example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create" ]
+  uri = "/webhooks/orders/create"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products,write_metaobjects,write_metaobject_definitions,read_cart_transforms,write_cart_transforms,read_validations,write_validations,read_all_orders,read_orders,write_orders,read_files,write_files"
+
+[auth]
+redirect_urls = [ "https://app.example.com/api/auth" ]
+
+[product.metafields.app.demo_info]
+type = "single_line_text_field"
+name = "Demo Source Info"
+description = "Tracks products created by the Shopify app template for development"
+
+  [product.metafields.app.demo_info.access]
+  admin = "merchant_read_write"
+
+[product.metafields.app.import_json]
+type = "json"
+name = "Import JSON"
+description = "Original combined import payload for artwork-driven product creation."
+
+  [product.metafields.app.import_json.access]
+  admin = "merchant_read_write"
+
+[product.metafields.app.disabled_options]
+type = "json"
+name = "Disabled artwork options"
+description = "Item colors and sizes withdrawn through the Design Lab editor."
+
+[shop.metafields.app.service_minimums]
+type = "json"
+name = "Service Minimums"
+description = "Service minimum quantities used by the cart validation function."
+
+  [shop.metafields.app.service_minimums.access]
+  admin = "merchant_read_write"
+
+[metaobjects.app.example]
+name = "Example"
+description = "An example metaobject definition created by this template"
+
+  [metaobjects.app.example.access]
+  admin = "merchant_read_write"
+
+[metaobjects.app.example.fields.title]
+name = "Title"
+type = "single_line_text_field"
+required = true
+
+[metaobjects.app.example.fields.description]
+name = "Description"
+type = "multi_line_text_field"

@@ -1,0 +1,9 @@
+[[extensions]]
+name = "Edit artwork options"
+handle = "edit-artwork-options"
+uid = "5cfd950a-9cbb-a523-2da3-a3a9477596e1d12aaf79"
+type = "admin_link"
+
+  [[extensions.targeting]]
+  target = "admin.product-details.action.link"
+  url = "/app/artwork-editor"

@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model ServiceMinimum {
+  serviceId    String   @id
+  minimumValue Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ArtworkSearch {
+  shop            String
+  productId       String
+  normalizedEmail String?
+  filename        String
+  artworkNumber   String
+  createdAt       DateTime
+
+  @@id([shop, productId])
+  @@index([shop, normalizedEmail, createdAt])
+}
+
+model ArtworkPreviewJob {
+  id              String                    @id @default(cuid())
+  shop            String
+  productId       String
+  artworkFileUrl  String
+  artworkFileName String?
+  payloadJson     String
+  status          String                    @default("PENDING")
+  error           String?
+  processedAt     DateTime?
+  createdAt       DateTime                  @default(now())
+  updatedAt       DateTime                  @updatedAt
+  candidates      ArtworkPreviewCandidate[]
+
+  @@index([shop, status])
+  @@index([productId])
+}
+
+model ArtworkPreviewCandidate {
+  id                   String            @id @default(cuid())
+  jobId                String
+  job                  ArtworkPreviewJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  targetKey            String
+  itemId               String?
+  itemDescription      String?
+  itemColor            String?
+  itemColorDescription String?
+  status               String            @default("PENDING")
+  confidence           Float?
+  sourcePage           Int?
+  cropJson             String?
+  imageUrl             String?
+  fileId               String?
+  candidateJson        String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  @@index([jobId, targetKey])
+  @@index([status])
+}

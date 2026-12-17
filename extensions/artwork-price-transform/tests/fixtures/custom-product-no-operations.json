@@ -1,0 +1,36 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "presentmentCurrencyRate": "1.0",
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/custom-product",
+            "quantity": 1,
+            "isCustomProduct": {
+              "value": "true"
+            },
+            "baseitemId": {
+              "value": "1153SS"
+            },
+            "color": {
+              "value": "{\"itemColor\":\"010\",\"itemColorDescription\":\"Black\"}"
+            },
+            "size": {
+              "value": "{\"itemSize\":\"234\",\"itemSizeDescription\":\"Child\"}"
+            },
+            "previewImageUrl": null,
+            "merchandise": {
+              "__typename": "CustomProduct"
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

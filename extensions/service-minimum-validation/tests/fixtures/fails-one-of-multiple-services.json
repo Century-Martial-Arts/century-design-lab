@@ -1,0 +1,58 @@
+{
+  "payload": {
+    "export": "cart-validations-generate-run",
+    "target": "cart.validations.generate.run",
+    "input": {
+      "buyerJourney": {
+        "step": "CHECKOUT_INTERACTION"
+      },
+      "shop": {
+        "serviceMinimums": {
+          "jsonValue": {
+            "CWSPAR": 12,
+            "CWPRT1": 6
+          },
+          "value": "{\"CWSPAR\":12,\"CWPRT1\":6}"
+        }
+      },
+      "cart": {
+        "lines": [
+          {
+            "quantity": 6,
+            "isCustomProduct": {
+              "value": "true"
+            },
+            "customServices": {
+              "value": "[{\"customServiceItem\":\"CWSPAR\",\"customServiceQuantity\":1},{\"customServiceItem\":\"CWPRT1\",\"customServiceQuantity\":1}]"
+            },
+            "baseitemId": null,
+            "color": null,
+            "size": null,
+            "lineTitle": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Artwork",
+                "disabledOptions": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "validationAdd": {
+            "errors": [
+              {
+                "message": "Add 6 more item(s) using CWSPAR to meet the minimum of 12.",
+                "target": "$.cart"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

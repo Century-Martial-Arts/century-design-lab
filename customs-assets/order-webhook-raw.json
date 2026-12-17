@@ -1,0 +1,52 @@
+{
+  "id": 1001,
+  "admin_graphql_api_id": "gid://shopify/Order/1001",
+  "name": "#1001",
+  "test": true,
+  "email": "buyer@example.com",
+  "currency": "USD",
+  "cart_token": null,
+  "checkout_token": null,
+  "token": null,
+  "total_price": "305.88",
+  "line_items": [
+    {
+      "id": 2001,
+      "product_id": 3001,
+      "variant_id": 4001,
+      "title": "Sample glove",
+      "quantity": 12,
+      "price": "25.49",
+      "properties": [
+        {
+          "name": "artworkNumber",
+          "value": "20001 Gloves.pdf"
+        },
+        {
+          "name": "customServices",
+          "value": "[{\"customServiceItem\": \"CWSPAR\", \"customServiceItemDescription\": \"SPAR SINGLE COLOR PRINT\", \"customServicePrice\": 3, \"customServiceQuantity\": 1}]"
+        },
+        {
+          "name": "isCustomProduct",
+          "value": "true"
+        },
+        {
+          "name": "serviceItemId",
+          "value": "[\"CWSPAR\"]"
+        },
+        {
+          "name": "baseitemId",
+          "value": "1153SS"
+        },
+        {
+          "name": "color",
+          "value": "{\"itemColor\":\"010\",\"itemColorDescription\":\"Black\"}"
+        },
+        {
+          "name": "size",
+          "value": "{\"itemSize\":\"212\",\"itemSizeDescription\":\"Small\"}"
+        }
+      ]
+    }
+  ]
+}

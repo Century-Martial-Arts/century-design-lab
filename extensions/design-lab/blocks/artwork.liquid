@@ -1,0 +1,274 @@
+{% liquid
+  assign app_namespace = '$app'
+  assign expanded_namespace = 'app--354391162881'
+  assign import_metafield = product.metafields[app_namespace].import_json
+
+  if import_metafield == blank
+    assign import_metafield = product.metafields[expanded_namespace].import_json
+  endif
+
+  assign preview_metafield = product.metafields[app_namespace].preview_json
+
+  if preview_metafield == blank
+    assign preview_metafield = product.metafields[expanded_namespace].preview_json
+  endif
+
+  assign import_payload = import_metafield.value
+  assign disabled_options = product.metafields[app_namespace].disabled_options.value | default: product.metafields[expanded_namespace].disabled_options.value
+  assign preview_payload = preview_metafield.value
+  assign artwork_url = import_payload.artworkFileURL
+  assign artwork_name = import_payload.artworkFileName | default: product.title
+  assign artwork_url_downcase = artwork_url | downcase
+  assign artwork_type = ''
+
+  if artwork_url_downcase contains '.pdf'
+    assign artwork_type = 'application/pdf'
+  endif
+%}
+
+<section
+  class="design-lab-artwork"
+  data-design-lab-artwork
+  style="--dla-title-size: {{ block.settings.product_title_size }}px; --dla-heading-letter-spacing: {{ block.settings.heading_letter_spacing }}em; --dla-step-spacing: {{ block.settings.step_spacing }}px;"
+>
+  <script type="application/json" data-design-lab-import-json>
+    {% if import_payload != blank %}
+      {% capture storefront_payload %}
+        {
+          "artworkFileName": {{ import_payload.artworkFileName | json }},
+          "customServices": [
+            {% for service in import_payload.customServices %}
+              {
+                "customServiceItem": {{ service.customServiceItem | json }},
+                "customServiceItemDescription": {{ service.customServiceItemDescription | json }},
+                "customServicePrice": {{ service.customServicePrice | json }},
+                "customServiceQuantity": {{ service.customServiceQuantity | json }}
+              }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ],
+          "variants": [
+            {% assign emitted_variant = false %}
+            {% for variant in import_payload.variants %}
+              {% capture size_indexes %}{% render 'artwork-available-sizes', variant: variant, disabled_options: disabled_options %}{% endcapture %}
+              {% assign size_indexes = size_indexes | strip_html | strip %}
+              {% if size_indexes == blank %}{% continue %}{% endif %}
+              {% assign size_indexes = size_indexes | split: ',' %}
+              {% if emitted_variant %},{% endif %}
+              {
+                "itemId": {{ variant.itemId | json }},
+                "itemDescription": {{ variant.itemDescription | json }},
+                "itemColor": {{ variant.itemColor | json }},
+                "itemColorDescription": {{ variant.itemColorDescription | json }},
+                "preview": {"status": {{ variant.preview.status | json }}, "imageUrl": {{ variant.preview.imageUrl | json }}},
+                "itemSizeVariants": [
+                  {% for index_text in size_indexes %}
+                    {% assign size_index = index_text | plus: 0 %}
+                    {% assign row = variant.itemSizeVariants[size_index] %}
+                    {"itemSize":{{ row.itemSize | json }},"itemSizeDescription":{{ row.itemSizeDescription | json }},"price":{{ row.price | json }},"retailPrice":{{ row.retailPrice | json }}}{% unless forloop.last %},{% endunless %}
+                  {% endfor %}
+                ]
+              }
+              {% assign emitted_variant = true %}
+            {% endfor %}
+          ]
+        }
+      {% endcapture %}
+      {{ storefront_payload | replace: '<', '\u003c' }}
+    {% else %}
+      null
+    {% endif %}
+  </script>
+  <script type="application/json" data-design-lab-product-json>
+    {
+      "title": {{ product.title | json }},
+      "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
+      "variantId": {{ product.selected_or_first_available_variant.id | json }}
+    }
+  </script>
+  <script type="application/json" data-design-lab-preview-json>
+    {% if preview_payload != blank %}
+      {{ preview_payload | json }}
+    {% else %}
+      null
+    {% endif %}
+  </script>
+
+  {% if import_payload == blank %}
+    <div class="design-lab-artwork__empty">
+
+      <h2>Import JSON is missing for this product.</h2>
+      <p>Add the Design Lab import JSON metafield to this product before using the Artwork block.</p>
+    </div>
+  {% else %}
+    <div class="design-lab-artwork__shell">
+      <div class="design-lab-artwork__media">
+        <div class="design-lab-artwork__viewer" data-artwork-viewer-frame>
+          {% if artwork_url != blank %}
+            <object
+              class="design-lab-artwork__object"
+              data="{{ artwork_url | escape }}"
+              {% if artwork_type != blank %}type="{{ artwork_type }}"{% endif %}
+              aria-label="{{ artwork_name | escape }}"
+            >
+              <a class="design-lab-artwork__fallback-link" href="{{ artwork_url | escape }}" target="_blank" rel="noopener">
+                Open artwork file
+              </a>
+            </object>
+          {% else %}
+            <div class="design-lab-artwork__preview-empty">Artwork file URL is missing.</div>
+          {% endif %}
+        </div>
+
+        <div class="design-lab-artwork__media-footer">
+          <span>{{ artwork_name }}</span>
+          {% if artwork_url != blank %}
+            <a href="{{ artwork_url | escape }}" target="_blank" rel="noopener">Open file</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <aside class="design-lab-artwork__panel" aria-label="Artwork product options">
+        <h1 class="design-lab-artwork__title">{{ product.title }}</h1>
+        <div class="design-lab-artwork__price-wrap">
+          <p class="design-lab-artwork__price" data-design-lab-price></p>
+          <button
+            class="design-lab-artwork__price-help"
+            type="button"
+            aria-label="View price breakdown"
+            aria-describedby="design-lab-price-breakdown-{{ block.id }}"
+          >
+            ?
+          </button>
+          <div
+            class="design-lab-artwork__price-popover"
+            id="design-lab-price-breakdown-{{ block.id }}"
+            role="tooltip"
+            data-design-lab-price-breakdown
+          >
+            <p class="design-lab-artwork__price-popover-title">Price breakdown</p>
+            <dl class="design-lab-artwork__price-breakdown">
+              <div>
+                <dt>Base item</dt>
+                <dd data-design-lab-price-base>---</dd>
+              </div>
+              <div>
+                <dt>Custom service</dt>
+                <dd data-design-lab-price-service>---</dd>
+              </div>
+              <div>
+                <dt>Total per item</dt>
+                <dd data-design-lab-price-total>---</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="design-lab-artwork__empty-state" data-design-lab-empty hidden>
+          No available item combinations were found for this artwork.
+        </div>
+
+        <form class="design-lab-artwork__form" data-design-lab-form>
+          <div class="design-lab-artwork__field">
+            <h2 class="design-lab-artwork__label" id="design-lab-step-1-{{ block.id }}">
+              <span>Step 1:</span>
+              Choose your item
+            </h2>
+            <select
+              class="design-lab-artwork__select"
+              id="design-lab-item-{{ block.id }}"
+              data-design-lab-item-select
+              aria-labelledby="design-lab-step-1-{{ block.id }}"
+            ></select>
+            <div class="design-lab-artwork__item-preview" data-design-lab-item-preview>
+              <img
+                class="design-lab-artwork__item-preview-image"
+                alt=""
+                width="900"
+                height="900"
+                loading="lazy"
+                data-design-lab-item-preview-image
+                hidden
+              >
+              <p class="design-lab-artwork__item-preview-status" data-design-lab-item-preview-status>
+                Preview pending
+              </p>
+            </div>
+          </div>
+
+          <div class="design-lab-artwork__field">
+            <h2 class="design-lab-artwork__label">
+              <span>Step 2:</span>
+              Choose your size
+            </h2>
+            <div class="design-lab-artwork__options" data-design-lab-size-options></div>
+          </div>
+
+          <div class="design-lab-artwork__field">
+            <h2 class="design-lab-artwork__label">
+              <span>Step 3:</span>
+              Choose your color
+            </h2>
+            <div class="design-lab-artwork__colors" data-design-lab-color-options></div>
+          </div>
+
+          <div class="design-lab-artwork__checkout">
+            <div class="design-lab-artwork__quantity" data-design-lab-quantity>
+              <button type="button" class="design-lab-artwork__qty-button" data-design-lab-quantity-decrease aria-label="Decrease quantity">-</button>
+              <input class="design-lab-artwork__qty-input" data-design-lab-quantity-input type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity">
+              <button type="button" class="design-lab-artwork__qty-button" data-design-lab-quantity-increase aria-label="Increase quantity">+</button>
+            </div>
+
+            <button class="design-lab-artwork__button" type="button" data-design-lab-add-to-cart>
+              Add to cart
+            </button>
+            <p class="design-lab-artwork__cart-error" data-design-lab-cart-error role="alert" hidden></p>
+          </div>
+        </form>
+      </aside>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Artwork",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "stylesheet": "artwork.css",
+  "javascript": "artwork.js",
+  "settings": [
+    {
+      "type": "range",
+      "id": "product_title_size",
+      "label": "Product title size",
+      "min": 32,
+      "max": 84,
+      "step": 1,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading letter spacing",
+      "min": -0.1,
+      "max": 0.1,
+      "step": 0.1,
+      "unit": "em",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "step_spacing",
+      "label": "Step spacing",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

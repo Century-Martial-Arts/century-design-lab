@@ -1,0 +1,151 @@
+{
+  "shop": "your-store.myshopify.com",
+  "artworkFileName": "20001 Gloves.pdf",
+  "artworkFileURL": "https://assets.example.com/proofs/20001.pdf",
+  "artworkNumber": "DEMO-20001",
+  "category": "",
+  "customerEmail": "buyer@example.com",
+  "customerId": "CUSTOMER-001",
+  "customServices": [
+    {
+      "customServiceItem": "CWSPAR",
+      "customServiceItemDescription": "SPAR SINGLE COLOR PRINT",
+      "customServicePrice": 3,
+      "customServiceQuantity": 1
+    }
+  ],
+  "variants": [
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Ad M/L",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ]
+    },
+    {
+      "itemColor": "600",
+      "itemColorDescription": "Blue",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Ad M/L",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 0,
+          "retailPrice": 41.99
+        }
+      ]
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 0,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Ad M/L",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ]
+    }
+  ]
+}

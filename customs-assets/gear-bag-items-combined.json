@@ -1,0 +1,89 @@
+{
+  "shop": "your-store.myshopify.com",
+  "artworkFileName": "20002 Gearbags.pdf",
+  "artworkFileURL": "https://assets.example.com/proofs/20002.pdf",
+  "artworkNumber": "DEMO-20002",
+  "category": "",
+  "customerEmail": "buyer@example.com",
+  "customerId": "CUSTOMER-001",
+  "customServices": [
+    {
+      "customServiceItem": "cwprt1",
+      "customServiceItemDescription": "1 COLOR PRINT",
+      "customServicePrice": 3.5,
+      "customServiceQuantity": 1
+    }
+  ],
+  "variants": [
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "CUSTOM DUFFEL BAG BLACK",
+      "itemId": "2145BS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "",
+          "itemSizeDescription": "",
+          "price": 21.99,
+          "retailPrice": 39.99
+        }
+      ]
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "CUSTOM SLING PACK BLK",
+      "itemId": "2155S",
+      "itemSizeVariants": [
+        {
+          "itemSize": "",
+          "itemSizeDescription": "",
+          "price": 9.99,
+          "retailPrice": 14.99
+        }
+      ]
+    },
+    {
+      "itemColor": "019",
+      "itemColorDescription": "Black/Red",
+      "itemDescription": "CUSTOM C GEAR DUFFLE BAG",
+      "itemId": "2146S",
+      "itemSizeVariants": [
+        {
+          "itemSize": "",
+          "itemSizeDescription": "",
+          "price": 23.99,
+          "retailPrice": 39.99
+        }
+      ]
+    },
+    {
+      "itemColor": "016",
+      "itemColorDescription": "Black/Blue",
+      "itemDescription": "CUSTOM C GEAR DUFFLE BAG",
+      "itemId": "2146S",
+      "itemSizeVariants": [
+        {
+          "itemSize": "",
+          "itemSizeDescription": "",
+          "price": 23.99,
+          "retailPrice": 39.99
+        }
+      ]
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "MESHBAG - CUSTOM Black",
+      "itemId": "2014S",
+      "itemSizeVariants": [
+        {
+          "itemSize": "",
+          "itemSizeDescription": "",
+          "price": 19.99,
+          "retailPrice": 24.99
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "presentmentCurrencyRate": "1.0",
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/02c3108b-9a2b-4d6c-8ee2-89377608d113",
+            "quantity": 1,
+            "isCustomProduct": {
+              "value": "true"
+            },
+            "baseitemId": {
+              "value": "2146S"
+            },
+            "color": {
+              "value": "{\"itemColor\":\"019\",\"itemColorDescription\":\"Black/Red\"}"
+            },
+            "size": {
+              "value": "{\"itemSize\":\"Size\",\"itemSizeDescription\":\"Size\"}"
+            },
+            "previewImageUrl": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "importJson": {
+                  "jsonValue": {
+                    "artworkFileName": "10776_4xSPB_Gearbags proof.pdf",
+                    "variants": [
+                      {
+                        "itemColor": "019",
+                        "itemColorDescription": "Black/Red",
+                        "itemDescription": "CUSTOM C GEAR DUFFLE BAG",
+                        "itemId": "2146S",
+                        "itemSizeVariants": [
+                          {
+                            "itemSize": "",
+                            "itemSizeDescription": "",
+                            "price": 23.99,
+                            "retailPrice": 39.99
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "value": "{\"artworkFileName\":\"10776_4xSPB_Gearbags proof.pdf\",\"variants\":[{\"itemColor\":\"019\",\"itemColorDescription\":\"Black/Red\",\"itemDescription\":\"CUSTOM C GEAR DUFFLE BAG\",\"itemId\":\"2146S\",\"itemSizeVariants\":[{\"itemSize\":\"\",\"itemSizeDescription\":\"\",\"price\":23.99,\"retailPrice\":39.99}]}]}"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "lineUpdate": {
+            "cartLineId": "gid://shopify/CartLine/02c3108b-9a2b-4d6c-8ee2-89377608d113",
+            "title": "CUSTOM C GEAR DUFFLE BAG - Black/Red",
+            "price": {
+              "adjustment": {
+                "fixedPricePerUnit": {
+                  "amount": "23.99"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

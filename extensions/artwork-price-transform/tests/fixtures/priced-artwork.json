@@ -1,0 +1,87 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "presentmentCurrencyRate": "1.0",
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 2,
+            "isCustomProduct": {
+              "value": "true"
+            },
+            "baseitemId": {
+              "value": "1153SS"
+            },
+            "color": {
+              "value": "{\"itemColor\":\"010\",\"itemColorDescription\":\"Black\"}"
+            },
+            "size": {
+              "value": "{\"itemSize\":\"212\",\"itemSizeDescription\":\"Small\"}"
+            },
+            "previewImageUrl": {
+              "value": "https://cdn.shopify.com/s/files/1/0000/0000/files/example-preview.png"
+            },
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "importJson": {
+                  "jsonValue": {
+                    "artworkFileName": "glove-combined.json",
+                    "customServices": [
+                      {
+                        "customServiceItem": "CWSPAR",
+                        "customServiceItemDescription": "SPAR SINGLE COLOR PRINT",
+                        "customServicePrice": 3,
+                        "customServiceQuantity": 1
+                      }
+                    ],
+                    "variants": [
+                      {
+                        "itemColor": "010",
+                        "itemColorDescription": "Black",
+                        "itemDescription": "Century Glove Blank",
+                        "itemId": "1153SS",
+                        "itemSizeVariants": [
+                          {
+                            "itemSize": "212",
+                            "itemSizeDescription": "Small",
+                            "price": 22.49,
+                            "retailPrice": 41.99
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "value": "{\"artworkFileName\":\"glove-combined.json\",\"customServices\":[{\"customServiceItem\":\"CWSPAR\",\"customServiceItemDescription\":\"SPAR SINGLE COLOR PRINT\",\"customServicePrice\":3,\"customServiceQuantity\":1}],\"variants\":[{\"itemColor\":\"010\",\"itemColorDescription\":\"Black\",\"itemDescription\":\"Century Glove Blank\",\"itemId\":\"1153SS\",\"itemSizeVariants\":[{\"itemSize\":\"212\",\"itemSizeDescription\":\"Small\",\"price\":22.49,\"retailPrice\":41.99}]}]}"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "lineUpdate": {
+            "cartLineId": "gid://shopify/CartLine/1",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0000/0000/files/example-preview.png"
+            },
+            "title": "Century Glove Blank - Small / Black",
+            "price": {
+              "adjustment": {
+                "fixedPricePerUnit": {
+                  "amount": "25.49"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{% liquid
+  assign app_namespace = '$app'
+  assign expanded_namespace = 'app--354391162881'
+  assign artwork_collection = block.settings.artwork_collection | default: collection
+%}
+
+<section
+  class="design-lab-artwork-listing"
+  data-design-lab-artwork-listing
+  {{ block.shopify_attributes }}
+  style="--dla-artwork-listing-heading-size: {{ block.settings.heading_size }}px;"
+>
+  <div class="design-lab-artwork-listing__inner">
+    <header class="design-lab-artwork-listing__header">
+      <h2 class="design-lab-artwork-listing__heading" aria-label="DESIGN LAB">
+        <span class="design-lab-artwork-listing__heading-line" aria-hidden="true">DESIGN</span>
+        <span class="design-lab-artwork-listing__heading-line" aria-hidden="true">LAB</span>
+      </h2>
+    </header>
+
+    {% if artwork_collection == blank %}
+      <div class="design-lab-artwork-listing__empty">
+        <p>Select a collection to display artwork listings.</p>
+      </div>
+    {% else %}
+      {% assign seen_item_descriptions = '|' %}
+      {% assign has_item_cards = false %}
+      {% paginate artwork_collection.products by 50 %}
+        {% if artwork_collection.products_count == 0 %}
+          <div class="design-lab-artwork-listing__empty">
+            <p>No products were found in this collection.</p>
+          </div>
+        {% else %}
+          <div class="design-lab-artwork-listing__grid" role="list">
+            {% for product in artwork_collection.products %}
+              {% assign product_import_metafield = product.metafields[app_namespace].import_json %}
+
+              {% if product_import_metafield == blank %}
+                {% assign product_import_metafield = product.metafields[expanded_namespace].import_json %}
+              {% endif %}
+
+              {% assign import_payload = blank %}
+              {% if product_import_metafield != blank %}
+                {% assign import_payload = product_import_metafield.value %}
+              {% endif %}
+
+              {% assign product_preview_metafield = product.metafields[app_namespace].preview_json %}
+
+              {% if product_preview_metafield == blank %}
+                {% assign product_preview_metafield = product.metafields[expanded_namespace].preview_json %}
+              {% endif %}
+
+              {% assign product_preview_payload = blank %}
+              {% if product_preview_metafield != blank %}
+                {% assign product_preview_payload = product_preview_metafield.value %}
+              {% endif %}
+
+              {% if import_payload != blank and import_payload.variants != blank %}
+                {% assign disabled_options = product.metafields[app_namespace].disabled_options.value | default: product.metafields[expanded_namespace].disabled_options.value %}
+                {% for item_variant in import_payload.variants %}
+                  {% capture available %}{% render 'artwork-available-sizes', variant: item_variant, disabled_options: disabled_options, listing: true %}{% endcapture %}
+                  {% assign available = available | strip_html | strip %}
+                  {% if available == blank %}{% continue %}{% endif %}
+                  {% assign item_description = item_variant.itemDescription | default: '' | strip %}
+
+                  {% if item_description == blank %}{% continue %}{% endif %}
+                  {% assign normalized_item_description = item_description | downcase %}
+                  {% capture item_description_key %}|{{ normalized_item_description }}|{% endcapture %}
+
+                  {% if seen_item_descriptions contains item_description_key %}{% continue %}{% endif %}
+                  {% assign seen_item_descriptions = seen_item_descriptions | append: item_description_key %}
+                  {% assign has_item_cards = true %}
+                  {% assign card_image_src = '' %}
+                  {% assign card_image_alt = item_description %}
+
+                  {% if product.featured_image != blank %}
+                    {% assign card_image_src = product.featured_image | image_url: width: 900 %}
+                  {% else %}
+                    {% assign item_variant_item_id = item_variant.itemId | default: '' | strip %}
+                    {% assign item_variant_item_color = item_variant.itemColor | default: '' | strip %}
+                    {% assign item_variant_item_color_description = item_variant.itemColorDescription | default: '' | strip %}
+
+                    {% if item_variant.preview != blank and item_variant.preview.imageUrl != blank and item_variant.preview.status == 'READY' %}
+                      {% assign card_image_src = item_variant.preview.imageUrl %}
+                    {% elsif product_preview_payload != blank and product_preview_payload.variants != blank %}
+                      {% for preview_variant in product_preview_payload.variants %}
+                        {% assign preview_item_description = preview_variant.itemDescription | default: '' | strip | downcase %}
+                        {% assign preview_item_id = preview_variant.itemId | default: '' | strip %}
+                        {% assign preview_item_color = preview_variant.itemColor | default: '' | strip %}
+                        {% assign preview_item_color_description = preview_variant.itemColorDescription | default: '' | strip %}
+
+                        {% if preview_item_description == normalized_item_description and preview_item_id == item_variant_item_id and preview_item_color == item_variant_item_color and preview_item_color_description == item_variant_item_color_description %}
+                          {% assign preview_data = preview_variant.preview %}
+
+                          {% if preview_data.status == 'READY' and preview_data.imageUrl != blank %}
+                            {% assign card_image_src = preview_data.imageUrl %}
+                          {% endif %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
+                    {% endif %}
+                  {% endif %}
+
+                  <article class="design-lab-artwork-listing__card" role="listitem">
+                    <a class="design-lab-artwork-listing__card-link" href="{{ product.url | escape }}">
+                      <div class="design-lab-artwork-listing__media">
+                        {% if card_image_src != blank %}
+                          <img
+                            class="design-lab-artwork-listing__image"
+                            src="{{ card_image_src | escape }}"
+                            alt="{{ card_image_alt | escape }}"
+                            loading="lazy"
+                            width="900"
+                            height="900"
+                          >
+                        {% else %}
+                          <div class="design-lab-artwork-listing__placeholder" aria-hidden="true">
+                            <span>product-image</span>
+                          </div>
+                        {% endif %}
+                      </div>
+
+                      <h3 class="design-lab-artwork-listing__title">{{ item_description | escape }}</h3>
+                    </a>
+                  </article>
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% unless has_item_cards %}
+            <div class="design-lab-artwork-listing__empty">
+              <p>No unique item descriptions were found in this collection.</p>
+            </div>
+          {% endunless %}
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Artwork Listing",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "stylesheet": "artwork-listing.css",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "artwork_collection",
+      "label": "Artwork collection"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Header size",
+      "min": 96,
+      "max": 220,
+      "step": 2,
+      "unit": "px",
+      "default": 132
+    }
+  ]
+}
+{% endschema %}

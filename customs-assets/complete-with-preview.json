@@ -1,0 +1,634 @@
+{
+  "shop": "your-store.myshopify.com",
+  "artworkFileName": "20003 Sparring Gear.pdf",
+  "artworkFileURL": "https://assets.example.com/proofs/20003.pdf",
+  "artworkNumber": "DEMO-20003",
+  "category": "",
+  "customerEmail": "buyer@example.com",
+  "customerId": "CUSTOMER-001",
+  "customServices": [
+    {
+      "customServiceItem": "cwspar",
+      "customServiceItemDescription": "SPAR SINGLE COLOR PRINT",
+      "customServicePrice": 3,
+      "customServiceQuantity": 1
+    }
+  ],
+  "variants": [
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-1.png",
+        "fileId": "gid://shopify/MediaImage/10001",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.485,
+          "y": 0.21,
+          "width": 0.125,
+          "height": 0.37
+        },
+        "focusPoint": {
+          "x": 0.55,
+          "y": 0.4
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-2.png",
+        "fileId": "gid://shopify/MediaImage/10002",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.605,
+          "y": 0.21,
+          "width": 0.125,
+          "height": 0.37
+        },
+        "focusPoint": {
+          "x": 0.66,
+          "y": 0.4
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Headgear Custom",
+      "itemId": "11423SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 45.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-3.png",
+        "fileId": "gid://shopify/MediaImage/10003",
+        "confidence": 0.99,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0,
+          "y": 0.15,
+          "width": 0.22,
+          "height": 0.36
+        },
+        "focusPoint": {
+          "x": 0.1,
+          "y": 0.32
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Headgear Custom",
+      "itemId": "11423SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 45.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-4.png",
+        "fileId": "gid://shopify/MediaImage/10004",
+        "confidence": 0.99,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.225,
+          "y": 0.15,
+          "width": 0.22,
+          "height": 0.36
+        },
+        "focusPoint": {
+          "x": 0.32,
+          "y": 0.32
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Rib Guard Custom",
+      "itemId": "11663SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "247",
+          "itemSizeDescription": "Adult",
+          "price": 34.99,
+          "retailPrice": 60.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-5.png",
+        "fileId": "gid://shopify/MediaImage/10005",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.755,
+          "y": 0.27,
+          "width": 0.235,
+          "height": 0.46
+        },
+        "focusPoint": {
+          "x": 0.83,
+          "y": 0.5
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Rib Guard Custom",
+      "itemId": "11663SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "247",
+          "itemSizeDescription": "Adult",
+          "price": 34.99,
+          "retailPrice": 60.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-6.png",
+        "fileId": "gid://shopify/MediaImage/10006",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.525,
+          "y": 0.27,
+          "width": 0.23,
+          "height": 0.46
+        },
+        "focusPoint": {
+          "x": 0.62,
+          "y": 0.5
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Hi Kicks Custom",
+      "itemId": "1123SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "300",
+          "itemSizeDescription": "Child 12/13",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "301",
+          "itemSizeDescription": "1/2",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "303",
+          "itemSizeDescription": "3/4",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "305",
+          "itemSizeDescription": "5/6",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "307",
+          "itemSizeDescription": "7/8",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "309",
+          "itemSizeDescription": "9/10",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "311",
+          "itemSizeDescription": "11/12",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "313",
+          "itemSizeDescription": "13/14",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-7.png",
+        "fileId": "gid://shopify/MediaImage/10007",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0,
+          "y": 0.58,
+          "width": 0.24,
+          "height": 0.36
+        },
+        "focusPoint": {
+          "x": 0.12,
+          "y": 0.75
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Hi Kicks Custom",
+      "itemId": "1123SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "300",
+          "itemSizeDescription": "Child 12/13",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "301",
+          "itemSizeDescription": "1/2",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "303",
+          "itemSizeDescription": "3/4",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "305",
+          "itemSizeDescription": "5/6",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "307",
+          "itemSizeDescription": "7/8",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "309",
+          "itemSizeDescription": "9/10",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "311",
+          "itemSizeDescription": "11/12",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "313",
+          "itemSizeDescription": "13/14",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-8.png",
+        "fileId": "gid://shopify/MediaImage/10008",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.25,
+          "y": 0.58,
+          "width": 0.22,
+          "height": 0.36
+        },
+        "focusPoint": {
+          "x": 0.36,
+          "y": 0.75
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Shin Guard Custom",
+      "itemId": "11773SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-9.png",
+        "fileId": "gid://shopify/MediaImage/10009",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.485,
+          "y": 0.59,
+          "width": 0.125,
+          "height": 0.31
+        },
+        "focusPoint": {
+          "x": 0.55,
+          "y": 0.75
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Shin Guard Custom",
+      "itemId": "11773SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        }
+      ],
+      "preview": {
+        "status": "READY",
+        "imageUrl": "https://assets.example.com/previews/item-10.png",
+        "fileId": "gid://shopify/MediaImage/10010",
+        "confidence": 0.98,
+        "sourcePage": 2,
+        "crop": {
+          "x": 0.615,
+          "y": 0.59,
+          "width": 0.125,
+          "height": 0.31
+        },
+        "focusPoint": {
+          "x": 0.675,
+          "y": 0.75
+        },
+        "renderMode": "RASTER_CUTOUT",
+        "version": 2,
+        "segmentationStatus": "READY"
+      }
+    }
+  ],
+  "previewGeneration": {
+    "status": "COMPLETED",
+    "version": 2,
+    "updatedAt": "2026-05-11T14:37:24.544Z"
+  }
+}

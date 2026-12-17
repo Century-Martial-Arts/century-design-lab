@@ -1,0 +1,66 @@
+{
+  "payload": {
+    "export": "cart-validations-generate-run",
+    "target": "cart.validations.generate.run",
+    "input": {
+      "buyerJourney": {
+        "step": "CHECKOUT_INTERACTION"
+      },
+      "shop": {
+        "serviceMinimums": null
+      },
+      "cart": {
+        "lines": [
+          {
+            "quantity": 1,
+            "isCustomProduct": {
+              "value": "true"
+            },
+            "customServices": {
+              "value": "[{\"customServiceItem\":\"CWSPAR\",\"customServiceQuantity\":1}]"
+            },
+            "baseitemId": {
+              "value": "2146S"
+            },
+            "color": {
+              "value": "{\"itemColor\": \"019\", \"itemColorDescription\": \"Black/Red\"}"
+            },
+            "size": {
+              "value": "{\"itemSize\": \"Size\", \"itemSizeDescription\": \"Size\"}"
+            },
+            "lineTitle": null,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "title": "Proof",
+                "disabledOptions": {
+                  "jsonValue": [
+                    {
+                      "itemId": "2146S",
+                      "color": "019",
+                      "sizeCode": ""
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "validationAdd": {
+            "errors": [
+              {
+                "target": "$.cart",
+                "message": "Proof - Black/Red is no longer available. Remove it or choose another option."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

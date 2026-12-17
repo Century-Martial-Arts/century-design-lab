@@ -1,0 +1,35 @@
+query CartTransformRunInput {
+  presentmentCurrencyRate
+  cart {
+    lines {
+      id
+      quantity
+      isCustomProduct: attribute(key: "isCustomProduct") {
+        value
+      }
+      baseitemId: attribute(key: "baseitemId") {
+        value
+      }
+      color: attribute(key: "color") {
+        value
+      }
+      size: attribute(key: "size") {
+        value
+      }
+      previewImageUrl: attribute(key: "_previewImageUrl") {
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            importJson: metafield(namespace: "$app", key: "import_json") {
+              jsonValue
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}

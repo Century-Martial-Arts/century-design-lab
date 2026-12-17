@@ -1,0 +1,77 @@
+.design-lab-minimums {
+  --dlm-ink: #171717;
+  --dlm-muted: #6f6f6f;
+  --dlm-paper: #f7f7f7;
+  --dlm-warn: #cf2431;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0 28px;
+  color: var(--dlm-ink);
+  font-family: inherit;
+}
+
+.design-lab-minimums *,
+.design-lab-minimums *::before,
+.design-lab-minimums *::after {
+  box-sizing: border-box;
+}
+
+.design-lab-minimums[hidden] {
+  display: none !important;
+}
+
+.design-lab-minimums__inner {
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--dlm-paper);
+  border-radius: 8px;
+}
+
+.design-lab-minimums__badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  margin: 0 0 14px;
+  padding: 6px 16px;
+  background: var(--dlm-warn);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.design-lab-minimums__title {
+  margin: 0;
+  color: var(--dlm-ink);
+  line-height: 0.96;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.design-lab-minimums__title + .design-lab-minimums__messages {
+  margin-top: 18px;
+}
+
+.design-lab-minimums__messages {
+  display: grid;
+  gap: 8px;
+  color: var(--dlm-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.design-lab-minimums__message {
+  margin: 0;
+  font-size: 16px;
+}
+
+.design-lab-minimums__emphasis {
+  font-weight: 800;
+  color: var(--dlm-ink);
+}
+
+.design-lab-minimums__checkout-disabled {
+  cursor: not-allowed !important;
+  opacity: 0.55 !important;
+  pointer-events: none !important;
+}

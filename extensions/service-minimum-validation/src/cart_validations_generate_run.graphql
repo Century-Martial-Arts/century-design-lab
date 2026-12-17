@@ -1,0 +1,35 @@
+query CartValidationsGenerateRunInput {
+  buyerJourney {
+    step
+  }
+  shop {
+    serviceMinimums: metafield(key: "service_minimums") {
+      jsonValue
+      value
+    }
+  }
+  cart {
+    lines {
+      quantity
+      baseitemId: attribute(key: "baseitemId") { value }
+      color: attribute(key: "color") { value }
+      size: attribute(key: "size") { value }
+      lineTitle: attribute(key: "_designLabTitle") { value }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            title
+            disabledOptions: metafield(namespace: "$app", key: "disabled_options") { jsonValue }
+          }
+        }
+      }
+      isCustomProduct: attribute(key: "isCustomProduct") {
+        value
+      }
+      customServices: attribute(key: "customServices") {
+        value
+      }
+    }
+  }
+}

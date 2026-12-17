@@ -1,0 +1,40 @@
+{% liquid
+  assign app_namespace = '$app'
+  assign expanded_namespace = 'app--354391162881'
+  assign minimums_metafield = shop.metafields[app_namespace].service_minimums
+
+  if minimums_metafield == blank
+    assign minimums_metafield = shop.metafields[expanded_namespace].service_minimums
+  endif
+
+  assign minimums_payload = minimums_metafield.value
+%}
+
+<section class="design-lab-minimums" data-design-lab-minimums hidden>
+  <script type="application/json" data-design-lab-minimums-json>
+    {% if minimums_payload != blank %}
+      {{ minimums_payload | json }}
+    {% else %}
+      null
+    {% endif %}
+  </script>
+
+  <div class="design-lab-minimums__inner" role="status" aria-live="polite">
+    <span class="design-lab-minimums__badge">Custom order minimum</span>
+    <h3 class="design-lab-minimums__title">More custom items are needed before checkout.</h3>
+    <div class="design-lab-minimums__messages" data-design-lab-minimums-messages></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Service Minimums",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["cart"]
+  },
+  "stylesheet": "service-minimums.css",
+  "javascript": "service-minimums.js",
+  "settings": []
+}
+{% endschema %}

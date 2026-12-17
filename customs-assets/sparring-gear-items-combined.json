@@ -1,0 +1,429 @@
+{
+  "shop": "your-store.myshopify.com",
+  "artworkFileName": "20003 Sparring Gear.pdf",
+  "artworkFileURL": "https://assets.example.com/proofs/20003.pdf",
+  "artworkNumber": "DEMO-20003",
+  "category": "",
+  "customerEmail": "buyer@example.com",
+  "customerId": "CUSTOMER-001",
+  "customServices": [
+    {
+      "customServiceItem": "cwspar",
+      "customServiceItemDescription": "SPAR SINGLE COLOR PRINT",
+      "customServicePrice": 3,
+      "customServiceQuantity": 1
+    }
+  ],
+  "variants": [
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ]
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Glove Blank",
+      "itemId": "1153SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ]
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Headgear Custom",
+      "itemId": "11423SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 45.99
+        }
+      ]
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Headgear Custom",
+      "itemId": "11423SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 22.49,
+          "retailPrice": 45.99
+        },
+        {
+          "itemSize": "217",
+          "itemSizeDescription": "2XL",
+          "price": 22.49,
+          "retailPrice": 45.99
+        }
+      ]
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Rib Guard Custom",
+      "itemId": "11663SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "247",
+          "itemSizeDescription": "Adult",
+          "price": 34.99,
+          "retailPrice": 60.99
+        }
+      ]
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Rib Guard Custom",
+      "itemId": "11663SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 34.99,
+          "retailPrice": 60.99
+        },
+        {
+          "itemSize": "247",
+          "itemSizeDescription": "Adult",
+          "price": 34.99,
+          "retailPrice": 60.99
+        }
+      ]
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Century Hi Kicks Custom",
+      "itemId": "1123SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "300",
+          "itemSizeDescription": "Child 12/13",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "301",
+          "itemSizeDescription": "1/2",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "303",
+          "itemSizeDescription": "3/4",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "305",
+          "itemSizeDescription": "5/6",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "307",
+          "itemSizeDescription": "7/8",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "309",
+          "itemSizeDescription": "9/10",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "311",
+          "itemSizeDescription": "11/12",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "313",
+          "itemSizeDescription": "13/14",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ]
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Century Hi Kicks Custom",
+      "itemId": "1123SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "300",
+          "itemSizeDescription": "Child 12/13",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "301",
+          "itemSizeDescription": "1/2",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "303",
+          "itemSizeDescription": "3/4",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "305",
+          "itemSizeDescription": "5/6",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "307",
+          "itemSizeDescription": "7/8",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "309",
+          "itemSizeDescription": "9/10",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "311",
+          "itemSizeDescription": "11/12",
+          "price": 22.49,
+          "retailPrice": 41.99
+        },
+        {
+          "itemSize": "313",
+          "itemSizeDescription": "13/14",
+          "price": 22.49,
+          "retailPrice": 41.99
+        }
+      ]
+    },
+    {
+      "itemColor": "010",
+      "itemColorDescription": "Black",
+      "itemDescription": "Shin Guard Custom",
+      "itemId": "11773SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        }
+      ]
+    },
+    {
+      "itemColor": "900",
+      "itemColorDescription": "Red",
+      "itemDescription": "Shin Guard Custom",
+      "itemId": "11773SS",
+      "itemSizeVariants": [
+        {
+          "itemSize": "234",
+          "itemSizeDescription": "Child",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "235",
+          "itemSizeDescription": "Youth",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "212",
+          "itemSizeDescription": "Small",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "251",
+          "itemSizeDescription": "Med/Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        },
+        {
+          "itemSize": "216",
+          "itemSizeDescription": "Extra Large",
+          "price": 20.49,
+          "retailPrice": 35.99
+        }
+      ]
+    }
+  ]
+}

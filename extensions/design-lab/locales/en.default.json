@@ -1,0 +1,13 @@
+{
+  "blocks": {
+    "artwork": {
+      "name": "Artwork"
+    },
+    "artwork-listing": {
+      "name": "Artwork Listing"
+    },
+    "service-minimums": {
+      "name": "Service Minimums"
+    }
+  }
+}
